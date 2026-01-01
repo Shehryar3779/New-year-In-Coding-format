@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year 2026 Wishes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Monoton&display=swap');
+
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(270deg, #ff5f6d, #ffc371, #24c6dc, #514a9d);
+    background-size: 800% 800%;
+    animation: gradientBG 20s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+  }
+
+  @keyframes gradientBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+  }
+
+  h1 {
+    font-size: 4vw;
+    margin: 20px 0;
+    text-shadow: 0 0 20px #fff, 0 0 40px #ff0, 0 0 60px #0ff;
+  }
+
+  button {
+    padding: 15px 25px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff0080, #7928ca, #ffcd3c, #00f5d4);
+    background-size: 300% 300%;
+    color: #fff;
+    transition: all 0.5s ease;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    margin-top: 20px;
+  }
+
+  button:hover {
+    animation: gradientBtn 3s ease infinite;
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(255,255,255,0.6);
+  }
+
+  @keyframes gradientBtn {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+  }
+
+  #message {
+    margin-top: 30px;
+    font-size: 2rem;
+    color: #ffd700;
+    opacity: 0;
+    transition: opacity 1s ease;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ff0, 0 0 30px #f0f;
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Goodbye 2025 & Welcome 2026!</h1>
+<button id="wishBtn">Click Me for Wishes</button>
+<div id="message">Yeh saal Allah Pak ap ky leya khushiyion bhra bnaye!</div>
+
+<script>
+const button = document.getElementById('wishBtn');
+const message = document.getElementById('message');
+
+// Show message on button click
+button.addEventListener('click', () => {
+  message.style.opacity = 1;
+  createFireworks(50);
+});
+
+// Fireworks function
+function createFireworks(count) {
+  for(let i=0; i<count; i++){
+    const fw = document.createElement('div');
+    fw.style.position = 'absolute';
+    fw.style.width = '5px';
+    fw.style.height = '5px';
+    fw.style.borderRadius = '50%';
+    fw.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 70%)`;
+    fw.style.left = `${window.innerWidth/2}px`;
+    fw.style.top = `${window.innerHeight/2}px`;
+    const angle = Math.random()*2*Math.PI;
+    const distance = 100 + Math.random()*200;
+    fw.style.transform = `translate(0,0)`;
+    fw.style.transition = 'transform 1.5s ease-out, opacity 1.5s ease-out';
+    document.body.appendChild(fw);
+
+    setTimeout(() => {
+      fw.style.transform = `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px)`;
+      fw.style.opacity = 0;
+    }, 10);
+
+    setTimeout(() => fw.remove(), 1600);
+  }
+}
+</script>
+
+</body>
+</html>
